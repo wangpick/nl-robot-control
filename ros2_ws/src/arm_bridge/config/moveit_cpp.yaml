@@ -1,0 +1,41 @@
+# moveit_cpp.yaml
+# -----------------
+# MoveItPy（Python版 moveit_cpp）读取配置的通道，跟经典 move_group 节点用
+# MoveItConfigsBuilder().planning_pipelines() 生成的参数不是同一套——后者是给
+# move_group 节点用的话题/参数服务器参数，MoveItPy 走的是这里定义的
+# moveit_cpp 专用结构。这也是为什么只调 .planning_pipelines() 时日志会报
+# "[moveit.ros.moveit_cpp]: Failed to load planning pipelines from parameter
+# server"：moveit_cpp 组件压根没在找那份参数，而是在找这个文件里的结构。
+
+planning_scene_monitor_options:
+  name: "planning_scene_monitor"
+  robot_description: "robot_description"
+  joint_state_topic: "/joint_states"
+  attached_collision_object_topic: "/moveit_cpp/planning_scene_monitor"
+  publish_planning_scene_topic: "/moveit_cpp/publish_planning_scene"
+  monitored_planning_scene_topic: "/moveit_cpp/monitored_planning_scene"
+  wait_for_initial_state_timeout: 10.0
+
+planning_pipelines:
+  pipeline_names: ["ompl"]
+
+plan_request_params:
+  planning_pipeline: "ompl"
+  planning_time: 5.0
+  planning_attempts: 5
+  max_velocity_scaling_factor: 0.5
+  max_acceleration_scaling_factor: 0.5
+
+ompl:
+  planning_plugins:
+    - ompl_interface/OMPLPlanner
+  request_adapters:
+    - default_planning_request_adapters/ResolveConstraintFrames
+    - default_planning_request_adapters/ValidateWorkspaceBounds
+    - default_planning_request_adapters/CheckStartStateBounds
+    - default_planning_request_adapters/CheckStartStateCollision
+  response_adapters:
+    - default_planning_response_adapters/AddTimeOptimalParameterization
+    - default_planning_response_adapters/ValidateSolution
+    - default_planning_response_adapters/DisplayMotionPath
+  start_state_max_bounds_error: 0.1

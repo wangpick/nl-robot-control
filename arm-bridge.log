@@ -1,0 +1,118 @@
+arm-bridge  | [INFO] [launch]: All log files can be found below /root/.ros/log/2026-07-09-10-14-13-893496-danielspark-1
+arm-bridge  | [INFO] [launch]: Default logging verbosity is set to INFO
+arm-bridge  | [INFO] [robot_state_publisher-1]: process started with pid [26]
+arm-bridge  | [INFO] [ros2_control_node-2]: process started with pid [27]
+arm-bridge  | [INFO] [spawner-3]: process started with pid [28]
+arm-bridge  | [INFO] [estop_gate-4]: process started with pid [29]
+arm-bridge  | [INFO] [move_group_bridge-5]: process started with pid [30]
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.046159200] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.047998684] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.049080275] [controller_manager]: update rate is 100 Hz
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.049094115] [controller_manager]: Overruns handling is : enabled
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.049097187] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+arm-bridge  | [ros2_control_node-2] [WARN] [1783592054.049145587] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+arm-bridge  | [robot_state_publisher-1] [WARN] [1783592054.056879621] [kdl_parser]: The root link panda_link0 has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+arm-bridge  | [robot_state_publisher-1] [INFO] [1783592054.056987589] [robot_state_publisher]: Robot initialized
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.164841992] [controller_manager]: Received robot description from topic.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.164876904] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.166183856] [controller_manager]: Loading hardware 'PandaFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.167007366] [controller_manager]: Loaded hardware 'PandaFakeSystem' from plugin 'topic_based_ros2_control/TopicBasedSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.167048454] [controller_manager]: Initialize hardware 'PandaFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.172279031] [controller_manager]: Successful initialization of hardware 'PandaFakeSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.172365384] [controller_manager]: Loading hardware 'PandaHandFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.172376616] [controller_manager]: Loaded hardware 'PandaHandFakeSystem' from plugin 'topic_based_ros2_control/TopicBasedSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.172394232] [controller_manager]: Initialize hardware 'PandaHandFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176646931] [controller_manager]: Successful initialization of hardware 'PandaHandFakeSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176717588] [controller_manager]: Activating component 'PandaHandFakeSystem'.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176723620] [resource_manager]: 'configure' hardware 'PandaHandFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176726324] [resource_manager]: Successful 'configure' of hardware 'PandaHandFakeSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176729492] [resource_manager]: 'activate' hardware 'PandaHandFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176734196] [resource_manager]: Successful 'activate' of hardware 'PandaHandFakeSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176772116] [controller_manager]: Activating component 'PandaFakeSystem'.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176774996] [resource_manager]: 'configure' hardware 'PandaFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176776468] [resource_manager]: Successful 'configure' of hardware 'PandaFakeSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176778628] [resource_manager]: 'activate' hardware 'PandaFakeSystem' 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176780228] [resource_manager]: Successful 'activate' of hardware 'PandaFakeSystem'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176787860] [controller_manager]: Registering statistics for : PandaHandFakeSystem
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176824004] [controller_manager]: Registering statistics for : PandaFakeSystem
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.176856757] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+arm-bridge  | [estop_gate-4] [INFO] [1783592054.256957621] [estop_gate]: estop_gate 已启动，服务名: /estop，状态话题: /estop_state
+arm-bridge  | [spawner-3] [INFO] [1783592054.265135258] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.321021552] [moveit_1795150336.moveit.py.cpp_initializer]: Initialize rclcpp
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.321062304] [moveit_1795150336.moveit.py.cpp_initializer]: Initialize node parameters
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.321068384] [moveit_1795150336.moveit.py.cpp_initializer]: Initialize node and executor
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.324604727] [moveit_1795150336.moveit.py.cpp_initializer]: Spin separate thread
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.325855854] [moveit_1795150336.moveit.ros.rdf_loader]: Loaded robot model in 0.00115922 seconds
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.325880063] [moveit_1795150336.moveit.core.robot_model]: Loading robot model 'panda'...
+arm-bridge  | [move_group_bridge-5] [WARN] [1783592054.329059411] [kdl_parser]: The root link panda_link0 has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.329096963] [moveit_1795150336.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'panda_arm': 1 1 1 1 1 1 1
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.342233415] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.342305736] [moveit_1795150336.moveit.ros.moveit_cpp]: Listening to 'joint_states' for joint states
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.342876523] [moveit_1795150336.moveit.ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.343073197] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.343079437] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Stopping existing planning scene publisher.
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.343136109] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Stopped publishing maintained planning scene.
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.343292830] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.343330190] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.343820290] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Listening to '/planning_scene'
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.343832562] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.344039715] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Listening to 'collision_object'
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.344213364] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Listening to 'planning_scene_world' for planning scene world geometry
+arm-bridge  | [move_group_bridge-5] [WARN] [1783592054.344308773] [moveit_1795150336.moveit.ros.occupancy_map_monitor]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+arm-bridge  | [move_group_bridge-5] [ERROR] [1783592054.344314645] [moveit_1795150336.moveit.ros.occupancy_map_monitor]: No 3D sensor plugin(s) defined for octomap updates
+arm-bridge  | [move_group_bridge-5] [WARN] [1783592054.510944783] [moveit_1795150336.moveit.ros.current_state_monitor]: Unable to update multi-DOF joint 'virtual_joint':Failure to lookup transform between 'world'and 'panda_link0' with TF exception: "world" passed to lookupTransform argument target_frame does not exist. 
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.516930422] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.516965126] [controller_manager]: Loading controller 'joint_state_broadcaster'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.518371807] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/launch_params_xi_hlhri --params-file /opt/ros/jazzy/share/moveit_resources_panda_moveit_config/config/ros2_controllers.yaml 
+arm-bridge  | [spawner-3] [INFO] [1783592054.530658574] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.531383506] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.531482819] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.540745182] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592054.549684823] [controller_manager]: Successfully switched controllers!
+arm-bridge  | [spawner-3] [INFO] [1783592054.560464492] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.593613217] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Stopped publishing maintained planning scene.
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.593660097] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Stopping world geometry monitor
+arm-bridge  | [move_group_bridge-5] [INFO] [1783592054.593663841] [moveit_1795150336.moveit.ros.planning_scene_monitor]: Stopping planning scene monitor
+arm-bridge  | [move_group_bridge-5] Traceback (most recent call last):
+arm-bridge  | [move_group_bridge-5]   File "/ros2_ws/install/arm_bridge/lib/arm_bridge/move_group_bridge", line 33, in <module>
+arm-bridge  | [move_group_bridge-5]     sys.exit(load_entry_point('arm-bridge', 'console_scripts', 'move_group_bridge')())
+arm-bridge  | [move_group_bridge-5]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arm-bridge  | [move_group_bridge-5]   File "/ros2_ws/build/arm_bridge/arm_bridge/move_group_bridge.py", line 261, in main
+arm-bridge  | [move_group_bridge-5]     node = MoveGroupBridge()
+arm-bridge  | [move_group_bridge-5]            ^^^^^^^^^^^^^^^^^
+arm-bridge  | [move_group_bridge-5]   File "/ros2_ws/build/arm_bridge/arm_bridge/move_group_bridge.py", line 115, in __init__
+arm-bridge  | [move_group_bridge-5]     self.panda = MoveItPy(node_name="moveit_py_bridge", config_dict=moveit_config.to_dict())
+arm-bridge  | [move_group_bridge-5]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arm-bridge  | [move_group_bridge-5] RuntimeError: expected [string_array] got [string]
+arm-bridge  | [INFO] [spawner-3]: process has finished cleanly [pid 28]
+arm-bridge  | [INFO] [spawner-6]: process started with pid [140]
+arm-bridge  | [INFO] [spawner-7]: process started with pid [141]
+arm-bridge  | [ERROR] [move_group_bridge-5]: process has died [pid 30, exit code 1, cmd '/ros2_ws/install/arm_bridge/lib/arm_bridge/move_group_bridge --ros-args -r __node:=move_group_bridge'].
+arm-bridge  | [spawner-7] [INFO] [1783592054.832933421] [spawner_panda_hand_controller]: waiting for service /controller_manager/list_controllers to become available...
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592055.102754060] [controller_manager]: Loading controller : 'panda_hand_controller' of type 'position_controllers/GripperActionController'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592055.102807228] [controller_manager]: Loading controller 'panda_hand_controller'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592055.104304182] [controller_manager]: Controller 'panda_hand_controller' node arguments: --ros-args --params-file /tmp/launch_params_xi_hlhri --params-file /opt/ros/jazzy/share/moveit_resources_panda_moveit_config/config/ros2_controllers.yaml 
+arm-bridge  | [ros2_control_node-2] [WARN] [1783592055.113054558] [panda_hand_controller]: [Deprecated]: the `position_controllers/GripperActionController` and `effort_controllers::GripperActionController` controllers are replaced by 'parallel_gripper_controllers/GripperActionController' controller
+arm-bridge  | [spawner-7] [INFO] [1783592055.120820335] [spawner_panda_hand_controller]: Loaded panda_hand_controller
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592055.202681499] [controller_manager]: Configuring controller: 'panda_hand_controller'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592055.202754764] [panda_hand_controller]: Action status changes will be monitored at 20.000000 Hz.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592055.211063905] [controller_manager]: Activating controllers: [ panda_hand_controller ]
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592055.223631217] [controller_manager]: Successfully switched controllers!
+arm-bridge  | [spawner-7] [INFO] [1783592055.230617662] [spawner_panda_hand_controller]: Configured and activated panda_hand_controller
+arm-bridge  | [spawner-6] [INFO] [1783592055.294436551] [spawner_panda_arm_controller]: waiting for service /controller_manager/list_controllers to become available...
+arm-bridge  | [INFO] [spawner-7]: process has finished cleanly [pid 141]
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.378038604] [controller_manager]: Loading controller : 'panda_arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.378099036] [controller_manager]: Loading controller 'panda_arm_controller'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.380010601] [controller_manager]: Controller 'panda_arm_controller' node arguments: --ros-args --params-file /tmp/launch_params_xi_hlhri --params-file /opt/ros/jazzy/share/moveit_resources_panda_moveit_config/config/ros2_controllers.yaml 
+arm-bridge  | [spawner-6] [INFO] [1783592056.400810574] [spawner_panda_arm_controller]: Loaded panda_arm_controller
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.401647715] [controller_manager]: Configuring controller: 'panda_arm_controller'
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.401781892] [panda_arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.401797924] [panda_arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.401811652] [panda_arm_controller]: Using 'splines' interpolation method.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.403146301] [panda_arm_controller]: Action status changes will be monitored at 20.00 Hz.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.404936488] [panda_arm_controller]: Setting initial scaling factor to 1.000000
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.404946808] [panda_arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.411055871] [controller_manager]: Activating controllers: [ panda_arm_controller ]
+arm-bridge  | [ros2_control_node-2] [INFO] [1783592056.419897128] [controller_manager]: Successfully switched controllers!
+arm-bridge  | [spawner-6] [INFO] [1783592056.430371275] [spawner_panda_arm_controller]: Configured and activated panda_arm_controller
+arm-bridge  | [INFO] [spawner-6]: process has finished cleanly [pid 140]

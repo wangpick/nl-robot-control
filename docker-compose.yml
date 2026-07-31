@@ -1,0 +1,111 @@
+name: nl-robot-control
+
+services:
+  # ---------------------------------------------------------------
+  # 1) Isaac Sim：官方多架构容器（已确认支持 aarch64/DGX Spark）
+  #    默认运行 MoveIt 官方维护的 isaac_moveit.py 场景脚本（见 isaac_sim/run_isaac_moveit.sh），
+  #    发布 /isaac_joint_states，订阅 /isaac_joint_commands。
+  # ---------------------------------------------------------------
+  isaac-sim:
+    image: ${ISAAC_SIM_IMAGE:-nvcr.io/nvidia/isaac-sim:6.0.0}
+    container_name: isaac-sim
+    runtime: nvidia
+    network_mode: host
+    privileged: true
+    # 注意：Isaac Sim 5.1+ 官方镜像默认用非 root 用户运行容器，而这里所有缓存卷
+    # 都挂在 /root/... 路径下（且 run_isaac_moveit.sh 首次运行需要 apt-get 装 git），
+    # 非 root 用户既没有权限 apt-get，也用不上 /root 下的缓存挂载点。显式以 root
+    # 运行本服务，避免 "Acquire (13: Permission denied)" 这类问题。
+    ipc: host
+    user: "0:0"
+    environment:
+      - ACCEPT_EULA=${ACCEPT_EULA:-Y}
+      - PRIVACY_CONSENT=${PRIVACY_CONSENT:-Y}
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+      - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}
+      - DISPLAY=${DISPLAY:-}
+    volumes:
+      - isaac-cache-kit:/isaac-sim/kit/cache
+      - isaac-cache-ov:/root/.cache/ov
+      - isaac-cache-pip:/root/.cache/pip
+      - isaac-cache-gl:/root/.cache/nvidia/GLCache
+      - isaac-cache-compute:/root/.nv/ComputeCache
+      - isaac-logs:/root/.nvidia-omniverse/logs
+      - isaac-data:/root/.local/share/ov/data
+      - isaac-docs:/root/Documents
+      - isaac-moveit-tutorials:/workspace/moveit2_tutorials
+      - ./isaac_sim:/workspace/isaac_sim:ro
+    working_dir: /isaac-sim
+    # 注意：nvcr.io/nvidia/isaac-sim 官方镜像的 ENTRYPOINT 固定指向
+    # /isaac-sim/runheadless.sh，且会把 docker-compose 的 command: 当成
+    # runheadless.sh 自己的参数（而不是独立执行），导致我们想跑的
+    # run_isaac_moveit.sh 根本没被执行，只是原样转发给了 Kit 可执行文件。
+    # 必须显式清空 entrypoint，command 才会作为容器真正的启动命令执行。
+    entrypoint: []
+    # 默认：拉起MoveIt官方维护的 isaac_moveit.py（来自 moveit2_tutorials 仓库）。
+    # 如只想做无MoveIt的最简连通性排障，可临时改为：
+    #   ["./python.sh", "/workspace/isaac_sim/franka_ros2_scene_lite.py", "--headless", "--livestream"]
+    command: ["bash", "/workspace/isaac_sim/run_isaac_moveit.sh", "--headless", "--livestream"]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------
+  # 2) arm-bridge：MoveIt2 + ros2_control 全栈（robot_state_publisher /
+  #    ros2_control_node / controller spawners）+ 我们自定义的
+  #    estop_gate（急停闸门）与 move_group_bridge（moveit_py运动规划，
+  #    对外暴露 /agent/move_to_named_pose 等ROS2服务供 NL-Agent 调用）
+  # ---------------------------------------------------------------
+  arm-bridge:
+    build:
+      context: ./ros2_ws
+      dockerfile: Dockerfile
+      network: host
+      args:
+        ROS2_APT_BASE_URL: ${ROS2_APT_BASE_URL:-http://packages.ros.org/ros2/ubuntu}
+    container_name: arm-bridge
+    network_mode: host
+    ipc: host
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+      - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}
+    depends_on:
+      - isaac-sim
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------
+  # 3) nl-middleware：ROSA Agent + Gradio网页UI
+  #    Docker容器隔离 + 容器内venv二次隔离Python依赖。
+  #    Agent的工具只调用 arm-bridge 暴露的ROS2服务，不再直接发布裸关节话题。
+  # ---------------------------------------------------------------
+  nl-middleware:
+    build:
+      context: .
+      dockerfile: nl_middleware/Dockerfile
+      network: host
+      args:
+        ROS2_APT_BASE_URL: ${ROS2_APT_BASE_URL:-http://packages.ros.org/ros2/ubuntu}
+    container_name: nl-middleware
+    network_mode: host
+    ipc: host
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
+      - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_cyclonedds_cpp}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - USE_LOCAL_OLLAMA=${USE_LOCAL_OLLAMA:-false}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://localhost:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5:32b-instruct}
+      - UI_PORT=${UI_PORT:-7860}
+    depends_on:
+      - arm-bridge
+    restart: unless-stopped
+
+volumes:
+  isaac-cache-kit:
+  isaac-cache-ov:
+  isaac-cache-pip:
+  isaac-cache-gl:
+  isaac-cache-compute:
+  isaac-logs:
+  isaac-data:
+  isaac-docs:
+  isaac-moveit-tutorials:
